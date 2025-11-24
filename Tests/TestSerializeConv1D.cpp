@@ -2,7 +2,7 @@
 #include <sstream>
 #include <random>
 
-#include <catch.hpp>
+#include <catch2/catch.hpp>
 
 #include <cereal/archives/binary.hpp>
 #include <cereal/cereal.hpp>

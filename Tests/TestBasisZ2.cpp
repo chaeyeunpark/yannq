@@ -2,7 +2,7 @@
 #include <cstdint>
 #include "Basis/BasisJz.hpp"
 #define CATCH_CONFIG_MAIN
-#include <catch.hpp>
+#include <catch2/catch.hpp>
 
 uint32_t binomialCoeff(uint32_t n, uint32_t k)
 {
