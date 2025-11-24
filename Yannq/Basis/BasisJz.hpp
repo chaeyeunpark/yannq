@@ -10,6 +10,13 @@ namespace yannq
 {
 struct BasisJzIterator 
 {
+	using iterator_category = std::forward_iterator_tag;
+	using iterator_concept = std::forward_iterator_tag;
+	using value_type = uint32_t;
+	using difference_type = std::ptrdiff_t;
+	using pointer = value_type*;
+	using reference = value_type&;
+
 	uint32_t n_;
 	BasisJzIterator& operator++() //prefix
 	{
@@ -45,19 +52,8 @@ struct BasisJzIterator
 	{
 	}
 };
+
 }//namspace yannq
-namespace std
-{
-template<>
-struct iterator_traits<yannq::BasisJzIterator>
-{
-	using difference_type = uint32_t;
-	using value_type = uint32_t;
-	using pointer = void;
-	using reference = uint32_t&;
-	using iterator_category = std::forward_iterator_tag;
-};
-}// namespace std
 
 namespace yannq
 {
@@ -104,7 +100,7 @@ public:
     	return res;  
 	}
 };
-}//namespace yannq
 
+}//namespace yannq
 
 #endif//YANNQ_BASIS_BASJSJZ_HPP

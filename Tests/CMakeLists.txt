@@ -1,13 +1,16 @@
-set(CATCH_URL "https://github.com/catchorg/Catch2/releases/download/v2.11.1/catch.hpp")
-set(CATCH_DOWNLOAD_PATH "${PROJECT_SOURCE_DIR}/externals/catch.hpp")
+# Set Catch2
+include(FetchContent)
 
-if (NOT EXISTS "${CATCH_DOWNLOAD_PATH}")
-	file(DOWNLOAD "${CATCH_URL}" "${CATCH_DOWNLOAD_PATH}")
-endif()
+FetchContent_Declare(
+    Catch2
+    GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+    GIT_TAG        v2.13.10  # or specify the version you want
+)
 
+FetchContent_MakeAvailable(Catch2)
 enable_testing()
 
-link_libraries(yannq)
+link_libraries(yannq Catch2::Catch2)
 
 #RBM Machine
 add_executable(TestRBM "TestRBM.cpp")
